@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-lang="ar" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="title">السيرة الذاتية الإلكترونية | د. محمد عبد الحميد زايد</title>
+
+  <style>
+    /* =========================
+       Self-contained: NO CDN
+       - Minimal utility classes (Tailwind-like subset)
+       - Icon fallback (emoji)
+       - Canvas charts (no Chart.js)
+       ========================= */
+
+    :root{
+      --bg1:#020617;
+      --bg2:#1e293b;
+      --glass: rgba(255,255,255,.08);
+      --glass2: rgba(255,255,255,.12);
+      --stroke: rgba(255,255,255,.12);
+      --text: #f8fafc;
+      --muted: rgba(248,250,252,.75);
+      --panel: rgba(2,6,23,.55);
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
+      --accent: #38bdf8;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --danger: #fb7185;
+      --radius: 18px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      --fs: 16px;
+    }
+
+    html,body{ height:100%; }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      font-size: var(--fs);
+      background: radial-gradient(circle at center, var(--bg2) 0%, var(--bg1) 100%);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* Theme */
+    html[data-theme="light"]{
+      --bg1:#f8fafc;
+      --bg2:#e2e8f0;
+      --glass: rgba(2,6,23,.05);
+      --glass2: rgba(2,6,23,.08);
+      --stroke: rgba(2,6,23,.10);
+      --text: #0f172a;
+      --muted: rgba(15,23,42,.72);
+      --panel: rgba(255,255,255,.72);
+      --shadow: 0 20px 50px rgba(2,6,23,.12);
+    }
+
+    /* Font sizes */
+    html[data-font="sm"]{ --fs: 14px; }
+    html[data-font="md"]{ --fs: 16px; }
+    html[data-font="lg"]{ --fs: 18px; }
+
+    /* =========================
+       Tiny utility classes
+       ========================= */
+    .hidden{ display:none !important; }
+    .block{ display:block; }
+    .flex{ display:flex; }
+    .grid{ display:grid; }
+    .items-center{ align-items:center; }
+    .justify-between{ justify-content:space-between; }
+    .justify-end{ justify-content:flex-end; }
+    .gap-1{ gap:.25rem; }
+    .gap-2{ gap:.5rem; }
+    .gap-3{ gap:.75rem; }
+    .gap-4{ gap:1rem; }
+    .gap-5{ gap:1.25rem; }
+    .gap-6{ gap:1.5rem; }
+    .flex-wrap{ flex-wrap:wrap; }
+    .flex-col{ flex-direction:column; }
+    .w-fit{ width:fit-content; }
+    .w-full{ width:100%; }
+    .h-full{ height:100%; }
+    .text-xs{ font-size:.78rem; }
+    .text-sm{ font-size:.92rem; }
+    .text-lg{ font-size:1.18rem; }
+    .text-2xl{ font-size:1.85rem; }
+    .text-3xl{ font-size:2.2rem; }
+    .font-bold{ font-weight:700; }
+    .font-extrabold{ font-weight:800; }
+    .opacity-80{ opacity:.8; }
+    .truncate{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .leading-7{ line-height:1.75; }
+    .space-y-1 > * + *{ margin-top:.25rem; }
+    .space-y-2 > * + *{ margin-top:.5rem; }
+    .space-y-3 > * + *{ margin-top:.75rem; }
+    .mt-1{ margin-top:.25rem; }
+    .mt-2{ margin-top:.5rem; }
+    .mt-3{ margin-top:.75rem; }
+    .mt-4{ margin-top:1rem; }
+    .mb-1{ margin-bottom:.25rem; }
+    .mb-2{ margin-bottom:.5rem; }
+    .pr-5{ padding-inline-start:1.25rem; }
+    .mx-2{ margin-inline:.5rem; }
+    .mx-10{ margin-inline:2.5rem; }
+    .text-center{ text-align:center; }
+
+    /* Lists */
+    .list-disc{ list-style: disc; }
+    .list-decimal{ list-style: decimal; }
+    .list-disc, .list-decimal{ padding-inline-start:1.25rem; }
+
+    /* Grids (custom) */
+    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .grid3{ display:grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+
+    /* Links */
+    a{ color: inherit; text-decoration:none; }
+    a:hover{ text-decoration: underline; }
+
+    /* =========================
+       Components
+       ========================= */
+
+    /* Top bar */
+    .topbar{
+      position: fixed;
+      top:0; left:0; right:0;
+      height: 64px;
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+      padding: .75rem 1rem;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--stroke);
+      z-index: 60;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.6rem;
+      min-width: 260px;
+      max-width: 380px;
+    }
+    .brand .avatar{
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(56,189,248,.25), rgba(251,191,36,.18));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+    .brand .title{
+      line-height:1.15;
+      min-width: 0;
+    }
+    .brand .title b{ display:block; font-size: .98rem; }
+    .brand .title span{ display:block; font-size:.75rem; color: var(--muted); }
+
+    .top-actions{
+      display:flex; align-items:center; gap:.5rem; flex:1;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .pill{
+      display:flex; align-items:center; gap:.5rem;
+      border:1px solid var(--stroke);
+      background: var(--glass);
+      padding:.45rem .7rem;
+      border-radius: 999px;
+      transition: .15s;
+      white-space: nowrap;
+      user-select:none;
+      cursor:pointer;
+    }
+    .pill:hover{ background: var(--glass2); }
+    .pill[disabled]{ opacity:.55; cursor:not-allowed; }
+    .pill.primary{
+      background: rgba(56,189,248,.14);
+      border-color: rgba(56,189,248,.25);
+    }
+
+    .searchwrap{
+      width: min(520px, 44vw);
+      display:flex; align-items:center; gap:.5rem;
+      padding:.45rem .7rem;
+      border-radius: 999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      min-width: 220px;
+    }
+    html[data-theme="light"] .searchwrap{ background: rgba(2,6,23,.04); }
+    .searchwrap input{
+      width:100%;
+      background: transparent;
+      outline:none;
+      border:0;
+      color: var(--text);
+      font-size:.92rem;
+    }
+    .searchwrap input::placeholder{ color: rgba(120,140,170,.9); }
+    html[data-theme="dark"] .searchwrap input::placeholder{ color: rgba(248,250,252,.6); }
+
+    .timer{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:.85rem;
+    }
+
+    /* Layout */
+    .app{
+      position: fixed;
+      top:64px; left:0; right:0; bottom:80px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .sidebar{
+      background: rgba(2,6,23,.42);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: .85rem;
+      overflow:auto;
+      box-shadow: var(--shadow);
+    }
+    html[data-theme="light"] .sidebar{ background: rgba(255,255,255,.75); }
+
+    .nav-item{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:.6rem;
+      padding:.7rem .75rem;
+      border-radius: 14px;
+      border:1px solid transparent;
+      background: transparent;
+      cursor:pointer;
+      transition:.12s;
+      color: var(--text);
+      text-align:start;
+    }
+    .nav-item:hover{ background: rgba(255,255,255,.07); }
+    html[data-theme="light"] .nav-item:hover{ background: rgba(2,6,23,.04); }
+    .nav-item.active{
+      background: rgba(56,189,248,.12);
+      border-color: rgba(56,189,248,.25);
+    }
+    .nav-item .ico{
+      width: 22px;
+      text-align:center;
+      opacity:.95;
+      display:inline-grid;
+      place-items:center;
+    }
+
+    .sidebar .hint{
+      margin-top: .75rem;
+      padding: .75rem;
+      border-radius: 16px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.04);
+      color: rgba(248,250,252,.78);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+    html[data-theme="light"] .sidebar .hint{
+      border-color: rgba(2,6,23,.18);
+      background: rgba(2,6,23,.03);
+      color: rgba(15,23,42,.82);
+    }
+
+    .content{
+      background: rgba(2,6,23,.42);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 0;
+      box-shadow: var(--shadow);
+    }
+    html[data-theme="light"] .content{ background: rgba(255,255,255,.75); }
+
+    .content-header{
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid var(--stroke);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: .75rem;
+      background: rgba(255,255,255,.03);
+    }
+    html[data-theme="light"] .content-header{ background: rgba(2,6,23,.02); }
+
+    .content-header h1{
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin:.1rem 0 0;
+    }
+    .breadcrumbs{
+      font-size: .78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 44vw;
+    }
+
+    .page{
+      padding: 1rem 1.1rem 1.3rem;
+      overflow: auto;
+      min-height: 0;
+      display:none;
+    }
+    .page.active{ display:block; }
+
+    .card{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    html[data-theme="light"] .card{
+      background: rgba(255,255,255,.9);
+      border-color: rgba(2,6,23,.10);
+    }
+    .card.compact{ padding: .75rem; border-radius: 16px; }
+
+    /* details accordions */
+    details{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding: .75rem .9rem;
+    }
+    html[data-theme="light"] details{
+      background: rgba(2,6,23,.02);
+      border-color: rgba(2,6,23,.10);
+    }
+    details + details{ margin-top: .65rem; }
+    summary{
+      cursor:pointer;
+      list-style: none;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: .75rem;
+      font-weight:800;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .sub{
+      margin-top: .65rem;
+      padding-top: .65rem;
+      border-top: 1px dashed rgba(255,255,255,.14);
+      color: rgba(248,250,252,.88);
+      line-height:1.75;
+      font-size: .95rem;
+    }
+    html[data-theme="light"] .sub{
+      border-top-color: rgba(2,6,23,.12);
+      color: rgba(15,23,42,.92);
+    }
+
+    .badge{
+      font-size: .72rem;
+      padding: .15rem .55rem;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color: rgba(248,250,252,.82);
+      white-space: nowrap;
+    }
+    html[data-theme="light"] .badge{
+      border-color: rgba(2,6,23,.16);
+      background: rgba(2,6,23,.04);
+      color: rgba(15,23,42,.76);
+    }
+
+    /* Search overlay */
+    .results{
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 92vw);
+      max-height: 60vh;
+      overflow:auto;
+      z-index: 80;
+      display:none;
+    }
+    .results.show{ display:block; }
+    .results .card{ backdrop-filter: blur(8px); }
+    mark{
+      background: rgba(251,191,36,.25);
+      color: var(--text);
+      padding: 0 .12rem;
+      border-radius: .35rem;
+    }
+
+    /* Charts (canvas wrapper) */
+    .chart{
+      width:100%;
+      height: 220px;
+      display:block;
+    }
+    .chart-legend{
+      display:flex;
+      gap:.6rem;
+      flex-wrap:wrap;
+      margin-top:.6rem;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .dot{
+      width:.7rem; height:.7rem;
+      border-radius: 999px;
+      border:1px solid var(--stroke);
+      display:inline-block;
+      margin-inline-end:.35rem;
+      background: var(--glass2);
+    }
+
+    /* Bottom tickers */
+    .ticker-bar{
+      position: fixed;
+      bottom:0; left:0; right:0;
+      z-index: 60;
+    }
+    .ticker{
+      height: 40px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      font-size:.92rem;
+      font-weight:600;
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .ticker-top{ background:#1e293b; color: var(--warn); }
+    .ticker-bottom{ background:#0f172a; color: var(--accent); }
+    html[data-theme="light"] .ticker-top{ background:#e2e8f0; }
+    html[data-theme="light"] .ticker-bottom{ background:#cbd5e1; }
+    .ticker-content{
+      display:inline-block;
+      white-space: nowrap;
+      padding-left:100%;
+    }
+    .animate-right{ animation: scroll-right 32s linear infinite; }
+    .animate-left{ animation: scroll-left 32s linear infinite; }
+    @keyframes scroll-right{ 0%{ transform: translateX(100%);} 100%{ transform: translateX(-100%);} }
+    @keyframes scroll-left{ 0%{ transform: translateX(-100%);} 100%{ transform: translateX(100%);} }
+
+    /* Responsive */
+    @media(max-width: 980px){
+      body{ overflow:auto; height:auto; }
+      .app{ position: static; display:block; padding: .75rem; }
+      .content{ margin-top: .75rem; }
+      .grid2,.grid3{ grid-template-columns: 1fr; }
+      .topbar{ position: sticky; flex-wrap: wrap; height:auto; }
+      .brand{ min-width: 0; flex: 1 1 auto; }
+      .searchwrap{ width: 100%; order: 3; }
+      .top-actions{ width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+      .breadcrumbs{ max-width: 88vw; }
+    }
+
+    /* Print */
+    @media print{
+      body{ background:#fff; color:#111; overflow: visible; }
+      .topbar,.sidebar,.ticker-bar,.results{ display:none !important; }
+      .app{ position: static; grid-template-columns: 1fr; padding: 0; }
+      .content{ border:none; border-radius:0; background:#fff; box-shadow:none; }
+      .page{ display:block !important; page-break-after: always; }
+      .page:last-child{ page-break-after: auto; }
+      .card,details{
+        background:#fff !important;
+        border:1px solid #ddd !important;
+        color:#111 !important;
+        box-shadow:none !important;
+      }
+      .breadcrumbs{ color:#333 !important; }
+      a{ color:#111 !important; text-decoration: underline; }
+      mark{ background: #ffe59a !important; color:#111 !important; }
+      .chart-legend{ color:#333 !important; }
+    }
+
+    /* Language visibility */
+    html[data-lang="ar"] [data-lang="ar"]{ display:inline; }
+    html[data-lang="ar"] [data-lang="en"]{ display:none; }
+    [data-lang="en"]{ display:none; }
+    html[data-lang="en"] [data-lang="ar"]{ display:none; }
+    html[data-lang="en"] [data-lang="en"]{ display:inline; }
+    html[data-lang="en"] body{ font-family: var(--font); } /* keep system font */
+  </style>
+</head>
+
+<body>
+
+  <!-- Search results overlay -->
+  <div id="searchResults" class="results" aria-live="polite">
+    <div class="card">
+      <div class="flex items-center justify-between gap-2">
+        <div class="font-bold text-sm">
+          <span class="ico" data-ico="search"></span>
+          <span data-lang="ar"><span data-lang="ar">نتائج البحث</span><span data-lang="en">Search Results</span></span><span data-lang="en">Search results</span>
+        </div>
+        <button class="pill text-sm" onclick="hideResults()">
+          <span class="ico" data-ico="x"></span>
+          <span data-lang="ar">إغلاق</span><span data-lang="en">Close</span>
+        </button>
+      </div>
+      <div id="resultsList" class="mt-3 space-y-2 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="avatar" title="Profile"><span class="ico" data-ico="user"></span></div>
+      <div class="title">
+        <b data-lang="ar">السيرة الذاتية الإلكترونية</b>
+        <b data-lang="en">Personal Website / CV</b>
+        <span data-lang="ar">د. محمد عبد الحميد زايد | جامعة الملك فيصل</span>
+        <span data-lang="en">Dr. Mohamed A. Zayed | King Faisal University</span>
+      </div>
+    </div>
+
+    <div class="searchwrap" title="Search inside the CV (titles + content)">
+      <span class="ico opacity-80" data-ico="search"></span>
+      <input id="searchInput" type="text" placeholder="ابحث عن (بحث علمي، جودة، دورات...)" data-ph-ar="ابحث عن (بحث علمي، جودة، دورات...)" data-ph-en="Search (research, quality, courses...)" />
+      <button class="pill text-sm" onclick="runSearch()">
+        <span data-lang="ar">بحث</span><span data-lang="en">Search</span>
+      </button>
+    </div>
+
+    <div class="top-actions">
+      <div class="pill timer" id="timer" title="Usage time">
+        <span class="ico" data-ico="clock"></span><span>00:00:00</span>
+      </div>
+
+      <!-- Language -->
+      <button class="pill text-sm" id="langBtn" onclick="toggleLang()">
+        <span class="ico" data-ico="lang"></span>
+        <span data-lang="ar">English</span><span data-lang="en">العربية</span>
+      </button>
+
+      <!-- Theme -->
+      <button class="pill text-sm" id="themeBtn" onclick="toggleTheme()">
+        <span class="ico" data-ico="moon"></span>
+        <span data-lang="ar">الوضع</span><span data-lang="en">Theme</span>
+      </button>
+
+      <!-- Font size -->
+      <button class="pill text-sm" onclick="cycleFont()">
+        <span class="ico" data-ico="font"></span>
+        <span data-lang="ar">الخط</span><span data-lang="en">Font</span>
+      </button>
+
+      <!-- Download PDF (expects file beside HTML) -->
+      <a class="pill text-sm" href="zayed.pdf" download title="Place zayed.pdf next to this HTML file">
+        <span class="ico" data-ico="download"></span>
+        <span data-lang="ar"><span data-lang="ar">تحميل السيرة PDF</span><span data-lang="en">Download CV PDF</span></span><span data-lang="en">Download PDF</span>
+      </a>
+
+      <!-- Export -->
+      <button class="pill text-sm" onclick="exportPDF()">
+        <span class="ico" data-ico="print"></span>
+        <span data-lang="ar"><span data-lang="ar">تصدير إلى PDF</span><span data-lang="en">Export PDF</span></span><span data-lang="en">Export PDF</span>
+      </button>
+
+      <!-- Contact CTA -->
+      <button class="pill text-sm primary" onclick="openPage('p-contact', document.querySelector('.nav-item[data-page=\"p-contact\"]'))">
+        <span class="ico" data-ico="mail"></span>
+        <span data-lang="ar">تواصل الآن</span><span data-lang="en">Contact</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <button class="nav-item active" data-page="p-overview" onclick="openPage('p-overview', this)">
+        <span class="ico" data-ico="gauge"></span>
+        <span data-lang="ar">ملخص تنفيذي</span><span data-lang="en">Executive summary</span>
+      </button>
+
+      <button class="nav-item" data-page="p-profile" onclick="openPage('p-profile', this)">
+        <span class="ico" data-ico="id"></span>
+        <span data-lang="ar">الملف الشخصي</span><span data-lang="en">Profile</span>
+      </button>
+
+      <button class="nav-item" data-page="p-edu" onclick="openPage('p-edu', this)">
+        <span class="ico" data-ico="cap"></span>
+        <span data-lang="ar">المؤهلات العلمية</span><span data-lang="en">Education</span>
+      </button>
+
+      <button class="nav-item" data-page="p-exp" onclick="openPage('p-exp', this)">
+        <span class="ico" data-ico="case"></span>
+        <span data-lang="ar">الخبرات والمناصب</span><span data-lang="en">Experience</span>
+      </button>
+
+      <button class="nav-item" data-page="p-research" onclick="openPage('p-research', this)">
+        <span class="ico" data-ico="lab"></span>
+        <span data-lang="ar">الإنتاج العلمي</span><span data-lang="en">Research</span>
+      </button>
+
+      <button class="nav-item" data-page="p-quality" onclick="openPage('p-quality', this)">
+        <span class="ico" data-ico="award"></span>
+        <span data-lang="ar">الجودة وذوي الإعاقة</span><span data-lang="en">Quality & Disability</span>
+      </button>
+
+      <button class="nav-item" data-page="p-skills" onclick="openPage('p-skills', this)">
+        <span class="ico" data-ico="tools"></span>
+        <span data-lang="ar">المهارات والدورات</span><span data-lang="en">Skills & Courses</span>
+      </button>
+
+      <button class="nav-item" data-page="p-gallery" onclick="openPage('p-gallery', this)">
+        <span class="ico" data-ico="images"></span>
+        <span data-lang="ar">معرض الصور/الشهادات</span><span data-lang="en">Gallery</span>
+      </button>
+
+      <button class="nav-item" data-page="p-contact" onclick="openPage('p-contact', this)">
+        <span class="ico" data-ico="at"></span>
+        <span data-lang="ar">التواصل</span><span data-lang="en">Contact</span>
+      </button>
+
+      <div class="hint">
+        <div class="font-bold mb-1">
+          <span class="ico" data-ico="info"></span>
+          <span data-lang="ar">ملاحظة مهمة</span><span data-lang="en">Important</span>
+        </div>
+        <div>
+          <span data-lang="ar">زر <b><span data-lang="ar">تحميل السيرة PDF</span><span data-lang="en">Download CV PDF</span></b> يحتاج ملف <b>zayed.pdf</b> في <b>نفس مجلد</b> الصفحة.</span>
+          <span data-lang="en">The <b>Download PDF</b> button expects <b>zayed.pdf</b> to be next to this HTML file.</span>
+          <br/>
+          <span data-lang="ar">زر <b><span data-lang="ar">تصدير إلى PDF</span><span data-lang="en">Export PDF</span></b> يطبع الصفحة بشكل منسّق عبر المتصفح.</span>
+          <span data-lang="en"><b>Export PDF</b> uses your browser print dialog (optimized for printing).</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+      <div class="content-header">
+        <div>
+          <div class="breadcrumbs" id="crumbs">الصفحة: ملخص تنفيذي</div>
+          <h1 id="pageTitle">ملخص تنفيذي</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="pill text-sm" onclick="toggleAllAccordions(true)">
+            <span class="ico" data-ico="plus"></span>
+            <span data-lang="ar">فتح الكل</span><span data-lang="en">Expand</span>
+          </button>
+          <button class="pill text-sm" onclick="toggleAllAccordions(false)">
+            <span class="ico" data-ico="minus"></span>
+            <span data-lang="ar">إغلاق الكل</span><span data-lang="en">Collapse</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pages -->
+
+      <!-- Overview -->
+      <section id="p-overview" class="page active" data-page-title-ar="ملخص تنفيذي" data-page-title-en="Executive summary" data-breadcrumb-ar="ملخص تنفيذي" data-breadcrumb-en="Executive summary">
+        <div class="grid2">
+          <div class="card">
+            <div class="flex items-center justify-between">
+              <div class="font-bold">
+                <span class="ico" data-ico="user"></span>
+                <span data-lang="ar">بطاقة تعريف</span><span data-lang="en">Quick card</span>
+              </div>
+              <span class="badge" data-lang="ar">محدّث</span><span class="badge" data-lang="en">Updated</span>
+            </div>
+            <div class="mt-3 text-sm leading-7" data-search>
+              <div class="text-lg font-bold">
+                <span data-lang="ar">د. محمد عبد الحميد زايد</span>
+                <span data-lang="en">Dr. Mohamed Abdelhamid Zayed</span>
+              </div>
+              <div style="color:var(--muted);">
+                <span data-lang="ar">أستاذ مشارك — جامعة الملك فيصل</span>
+                <span data-lang="en">Associate Professor — King Faisal University</span>
+              </div>
+              <div class="mt-2">
+                <div><b><span data-lang="ar">التخصص:</span><span data-lang="en">Specialty:</span></b> <span data-lang="ar">العلوم التطبيقية للياقة البدنية والجمباز</span><span data-lang="en">Applied Sciences of Physical Fitness & Gymnastics</span></div>
+                <div><b><span data-lang="ar">جهة العمل:</span><span data-lang="en">Unit:</span></b> <span data-lang="ar">عمادة شؤون الطلاب — جامعة الملك فيصل</span><span data-lang="en">Deanship of Student Affairs — KFU</span></div>
+                <div><b><span data-lang="ar">الحالة:</span><span data-lang="en">Role:</span></b> <span data-lang="ar">المشرف العام على وحدة الجودة ووحدة ذوي الإعاقة</span><span data-lang="en">Supervisor of Quality Unit & Disability Unit</span></div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a class="pill text-sm" href="#p-research" onclick="openPage('p-research', document.querySelector('.nav-item[data-page=p-research]'))">
+                  <span class="ico" data-ico="lab"></span>
+                  <span data-lang="ar">عرض الإنتاج العلمي</span><span data-lang="en">View research</span>
+                </a>
+                <a class="pill text-sm" href="#p-quality" onclick="openPage('p-quality', document.querySelector('.nav-item[data-page=p-quality]'))">
+                  <span class="ico" data-ico="award"></span>
+                  <span data-lang="ar">مؤشرات الجودة</span><span data-lang="en">Quality KPIs</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="font-bold">
+              <span class="ico" data-ico="trend"></span>
+              <span data-lang="ar">مؤشرات سريعة</span><span data-lang="en">Quick metrics</span>
+            </div>
+            <div class="grid3 mt-3">
+              <div class="card compact">
+                <div class="text-xs" style="color:var(--muted);" data-search><span data-lang="ar">إنجاز معاملات الجودة</span><span data-lang="en">Quality transactions</span></div>
+                <div class="text-2xl font-extrabold" style="color:var(--accent); margin-top:.2rem;">95.56%</div>
+                <div class="text-xs" style="color:var(--muted);">383</div>
+              </div>
+              <div class="card compact">
+                <div class="text-xs" style="color:var(--muted);" data-search><span data-lang="ar">إنجاز معاملات ذوي الإعاقة</span><span data-lang="en">Disability services</span></div>
+                <div class="text-2xl font-extrabold" style="color:var(--ok); margin-top:.2rem;">98.10%</div>
+                <div class="text-xs" style="color:var(--muted);">211</div>
+              </div>
+              <div class="card compact">
+                <div class="text-xs" style="color:var(--muted);" data-search><span data-lang="ar">الدورات الموثّقة</span><span data-lang="en">Documented courses</span></div>
+                <div class="text-2xl font-extrabold" style="color:#c4b5fd; margin-top:.2rem;">193</div>
+                <div class="text-xs" style="color:var(--muted);" data-search><span data-lang="ar">حتى 2022</span><span data-lang="en">through 2022</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid2">
+          <div class="card">
+            <div class="font-bold mb-2">
+              <span class="ico" data-ico="map"></span>
+              <span data-lang="ar">خريطة صفحات السيرة</span><span data-lang="en">How to navigate</span>
+            </div>
+            <div class="text-sm leading-7" style="color:var(--muted);" data-search>
+              <ul class="list-disc pr-5 space-y-1">
+                <li><span data-lang="ar">اضغط من القائمة لفتح <b>صفحة</b> داخلية.</span><span data-lang="en">Use the side menu to open an internal <b>page</b>.</span></li>
+                <li><span data-lang="ar">داخل كل صفحة: قوائم <b>تفصيلية</b>، وعند الضغط تظهر <b>قوائم فرعية</b>.</span><span data-lang="en">Each page has detailed sections with expandable items.</span></li>
+                <li><span data-lang="ar">استخدم مربع البحث بالأعلى للعثور على أي معلومة بسرعة.</span><span data-lang="en">Use the top search box to find anything quickly.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="font-bold mb-2">
+              <span class="ico" data-ico="star"></span>
+              <span data-lang="ar">أبرز نقاط القوة</span><span data-lang="en">Key strengths</span>
+            </div>
+            <div class="text-sm leading-7" style="color:var(--muted);" data-search>
+              <ul class="list-disc pr-5 space-y-1">
+                <li><span data-lang="ar">خبرة ممتدة في <b>الجودة والاعتماد</b> وتحسين الإجراءات.</span><span data-lang="en">Strong experience in <b>quality & accreditation</b> and process improvement.</span></li>
+                <li><span data-lang="ar">ريادة في <b>خدمات ذوي الإعاقة</b> وتحويل البيئة الجامعية لبيئة داعمة.</span><span data-lang="en">Leadership in <b>disability services</b> and inclusive campus support.</span></li>
+                <li><span data-lang="ar">إنتاج علمي منشور (منه أبحاث في <b>IJERPH</b>) + أعمال حديثة (2024–2025).</span><span data-lang="en">Published research (including <b>IJERPH</b>) + recent work (2024–2025).</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section id="p-profile" class="page" data-page-title-ar="الملف الشخصي" data-page-title-en="Profile" data-breadcrumb-ar="الملف الشخصي" data-breadcrumb-en="Profile">
+        <div class="grid2">
+          <div class="card" data-search>
+            <div class="flex items-center justify-between">
+              <div class="font-bold">
+                <span class="ico" data-ico="id"></span>
+                <span data-lang="ar">البيانات الأساسية</span><span data-lang="en">Basics</span>
+              </div>
+              <span class="badge" data-lang="ar">تم الاحتفاظ بالبيانات السابقة</span>
+              <span class="badge" data-lang="en">Original data preserved</span>
+            </div>
+
+            <div class="mt-3 text-sm leading-7">
+              <div><b><span data-lang="ar">الاسم:</span><span data-lang="en">Name:</span></b> <span data-lang="ar">د. محمد عبد الحميد زايد</span><span data-lang="en">Dr. Mohamed Abdelhamid Zayed</span></div>
+              <div><b><span data-lang="ar">الوظيفة:</span><span data-lang="en">Position:</span></b> <span data-lang="ar">أستاذ مشارك — جامعة الملك فيصل</span><span data-lang="en">Associate Professor — KFU</span></div>
+              <div><b><span data-lang="ar">التخصص:</span><span data-lang="en">Specialty:</span></b> <span data-lang="ar">العلوم التطبيقية للياقة البدنية والجمباز</span><span data-lang="en">Applied Sciences of Physical Fitness & Gymnastics</span></div>
+              <div><b><span data-lang="ar">جهة العمل:</span><span data-lang="en">Unit:</span></b> <span data-lang="ar">عمادة شؤون الطلاب — جامعة الملك فيصل</span><span data-lang="en">Deanship of Student Affairs — KFU</span></div>
+              <div><b><span data-lang="ar">الجنسية:</span><span data-lang="en">Nationality:</span></b> <span data-lang="ar">مصري</span><span data-lang="en">Egyptian</span></div>
+              <div><b><span data-lang="ar">الصفة الإدارية:</span><span data-lang="en">Admin role:</span></b> <span data-lang="ar">المشرف العام على وحدة الجودة ووحدة ذوي الإعاقة</span><span data-lang="en">Supervisor of Quality Unit & Disability Unit</span></div>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a class="pill text-sm" href="zayed.pdf" download><span class="ico" data-ico="download"></span><span data-lang="ar">تحميل PDF</span><span data-lang="en">Download PDF</span></a>
+                <button class="pill text-sm" onclick="exportPDF()"><span class="ico" data-ico="print"></span><span data-lang="ar">تصدير PDF</span><span data-lang="en">Export PDF</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="font-bold mb-2">
+              <span class="ico" data-ico="layers"></span>
+              <span data-lang="ar">قائمة داخلية</span><span data-lang="en">Quick sections</span>
+            </div>
+
+            <details open>
+              <summary><span data-lang="ar">بيانات التواصل السريعة</span><span data-lang="en">Quick contact</span> <span class="badge"><span data-lang="ar">مختصر</span><span data-lang="en">Short</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <div class="flex flex-col gap-2">
+                  <a class="pill text-sm w-fit" href="mailto:MAZAYED@KFU.EDU.SA"><span class="ico" data-ico="mail"></span>MAZAYED@KFU.EDU.SA</a>
+                  <a class="pill text-sm w-fit" href="mailto:DR_MOHAMMEDZAYED@YAHOO.COM"><span class="ico" data-ico="mail"></span>DR_MOHAMMEDZAYED@YAHOO.COM</a>
+                  <a class="pill text-sm w-fit" href="tel:0580673992"><span class="ico" data-ico="phone"></span>0580673992</a>
+                  <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">الموقع: جامعة الملك فيصل — الهفوف — السعودية</span><span data-lang="en">Location: KFU — Al Hofuf — Saudi Arabia</span></div>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">الاهتمامات البحثية</span><span data-lang="en">Research interests</span> <span class="badge"><span data-lang="ar">بحث</span><span data-lang="en">Research</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">النشاط البدني، جودة الحياة، التقدير الذاتي البدني.</span><span data-lang="en">Physical activity, quality of life, physical self-esteem.</span></li>
+                  <li><span data-lang="ar">الصحة النفسية للطلاب (خصوصًا الفئات الهشة وذوي الإعاقة).</span><span data-lang="en">Student mental health (vulnerable groups & disability).</span></li>
+                  <li><span data-lang="ar">التصور العقلي والتدريب العقلي في تطوير الأداء الحركي.</span><span data-lang="en">Imagery & mental training for motor performance.</span></li>
+                  <li><span data-lang="ar">الجودة المؤسسية ومؤشرات الأداء وإدارة المخاطر.</span><span data-lang="en">Institutional quality, KPIs, and risk management.</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">ملخص مهني</span><span data-lang="en">1-minute bio</span> <span class="badge"><span data-lang="ar">1 دقيقة</span><span data-lang="en">1 min</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <span data-lang="ar">أستاذ مشارك بخبرة في التربية البدنية والجمباز، وإدارة الجودة الأكاديمية وخدمات ذوي الإعاقة. يركز على تطوير الأداء، ورفع كفاءة الإجراءات، وبناء قواعد بيانات ومؤشرات تحقق أثرًا ملموسًا في دعم الطلبة.</span>
+                <span data-lang="en">Associate Professor with experience in Physical Education & Gymnastics, academic quality management, and disability services. Focused on performance development, process efficiency, and data-driven KPI dashboards that deliver measurable impact for students.</span>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="p-edu" class="page" data-page-title-ar="المؤهلات العلمية" data-page-title-en="Education" data-breadcrumb-ar="المؤهلات العلمية" data-breadcrumb-en="Education">
+        <div class="grid2">
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="cap"></span> <span data-lang="ar">المؤهلات (قائمة)</span><span data-lang="en">Degrees</span></div>
+
+            <details open>
+              <summary><span data-lang="ar">دكتوراه الفلسفة (2011)</span><span data-lang="en">PhD (2011)</span> <span class="badge">PhD</span></summary>
+              <div class="sub" data-search>
+                <div class="text-sm">
+                  <b><span data-lang="ar">الجهة:</span><span data-lang="en">Institution:</span></b> <span data-lang="ar">كلية التربية الرياضية — جامعة الإسكندرية</span><span data-lang="en">Faculty of Physical Education — Alexandria University</span><br/>
+                  <b><span data-lang="ar">عنوان:</span><span data-lang="en">Title:</span></b>
+                  <span data-lang="ar">"تأثير التصور العقلي في تطوير القدرات الحس حركية"</span>
+                  <span data-lang="en">"The effect of mental imagery on developing kinesthetic abilities"</span>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">ماجستير التربية البدنية (2007)</span><span data-lang="en">MSc (2007)</span> <span class="badge">MSc</span></summary>
+              <div class="sub" data-search>
+                <div class="text-sm">
+                  <b><span data-lang="ar">الجهة:</span><span data-lang="en">Institution:</span></b> <span data-lang="ar">كلية التربية الرياضية — جامعة الإسكندرية</span><span data-lang="en">Faculty of Physical Education — Alexandria University</span><br/>
+                  <b><span data-lang="ar">عنوان:</span><span data-lang="en">Title:</span></b>
+                  <span data-lang="ar">"تحسين مهارة الشقلبة الخلفية في الجمباز"</span>
+                  <span data-lang="en">"Improving the back handspring skill in gymnastics"</span>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">بكالوريوس التربية الرياضية (2002)</span><span data-lang="en">BSc (2002)</span> <span class="badge">BSc</span></summary>
+              <div class="sub" data-search>
+                <div class="text-sm">
+                  <b><span data-lang="ar">الجهة:</span><span data-lang="en">Institution:</span></b> <span data-lang="ar">جامعة الإسكندرية — تقدير ممتاز مع مرتبة الشرف</span><span data-lang="en">Alexandria University — Excellent with honors</span>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="list"></span> <span data-lang="ar">روابط داخلية</span><span data-lang="en">Related highlights</span></div>
+
+            <details open>
+              <summary><span data-lang="ar">مواد/مجالات الدراسة</span><span data-lang="en">Study areas</span> <span class="badge"><span data-lang="ar">أمثلة</span><span data-lang="en">Examples</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">الجمباز والتمرينات (تطبيق + تحليل مهاري).</span><span data-lang="en">Gymnastics & exercises (practice + analysis).</span></li>
+                  <li><span data-lang="ar">التدريب العقلي والتصور الذهني.</span><span data-lang="en">Mental training & imagery.</span></li>
+                  <li><span data-lang="ar">فسيولوجيا الجهد البدني واللياقة.</span><span data-lang="en">Exercise physiology & fitness.</span></li>
+                  <li><span data-lang="ar">قياس وتقويم الأداء.</span><span data-lang="en">Measurement & evaluation.</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">مخرجات تعليمية مرتبطة</span><span data-lang="en">Learning outcomes</span> <span class="badge"><span data-lang="ar">جودة</span><span data-lang="en">Quality</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">بناء أدوات قياس للأداء ومؤشرات KPI.</span><span data-lang="en">Building performance measures and KPI indicators.</span></li>
+                  <li><span data-lang="ar">تصميم تدخلات تدريبية وإرشادية للطلبة.</span><span data-lang="en">Designing training and guidance interventions.</span></li>
+                  <li><span data-lang="ar">تطوير خطط تحسين وتوثيق الأدلة.</span><span data-lang="en">Improvement plans and evidence documentation.</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="p-exp" class="page" data-page-title-ar="الخبرات والمناصب" data-page-title-en="Experience" data-breadcrumb-ar="الخبرات والمناصب" data-breadcrumb-en="Experience">
+        <div class="card">
+          <div class="font-bold mb-2"><span class="ico" data-ico="case"></span> <span data-lang="ar">الخبرات والمناصب (بنظام قوائم فرعية)</span><span data-lang="en">Experience (nested)</span></div>
+
+          <details open>
+            <summary><span data-lang="ar">جامعة الملك فيصل (KFU)</span><span data-lang="en">King Faisal University</span> <span class="badge"><span data-lang="ar">2019 — الآن</span><span data-lang="en">2019 — Present</span></span></summary>
+            <div class="sub" data-search>
+              <details open>
+                <summary><span data-lang="ar">المشرف العام على وحدة الجودة ووحدة ذوي الإعاقة</span><span data-lang="en">Supervisor — Quality & Disability Units</span> <span class="badge"><span data-lang="ar">2020 — الآن</span><span data-lang="en">2020 — Present</span></span></summary>
+                <div class="sub text-sm">
+                  <ul class="list-disc pr-5 space-y-1">
+                    <li><span data-lang="ar">إدارة وتحسين الإجراءات وتوثيق الأدلة التشغيلية.</span><span data-lang="en">Managing and improving processes; documenting operational evidence.</span></li>
+                    <li><span data-lang="ar">تطوير قواعد بيانات ومؤشرات أداء وربطها بالمخرجات.</span><span data-lang="en">Developing databases and KPIs linked to outcomes.</span></li>
+                    <li><span data-lang="ar"><b>إحصائية الأداء (نظام شارك):</b> إنجاز 366 معاملة في الجودة و207 معاملات في ذوي الاحتياجات الخاصة بنسبة نجاح تفوق 95%.</span><span data-lang="en"><b>Performance (Sharek system):</b> 366 quality transactions and 207 disability-service transactions with >95% completion.</span></li>
+                  </ul>
+                </div>
+              </details>
+
+              <details>
+                <summary><span data-lang="ar">مقرر لجنة الإرشاد الأكاديمي</span><span data-lang="en">Rapporteur — Academic Advising Committee</span> <span class="badge"><span data-lang="ar">2019 — 2020</span><span data-lang="en">2019 — 2020</span></span></summary>
+                <div class="sub text-sm">
+                  <ul class="list-disc pr-5 space-y-1">
+                    <li><span data-lang="ar">تنظيم الإرشاد الأكاديمي، متابعة الحالات، وإعداد التقارير.</span><span data-lang="en">Organizing advising, case follow-up, and reporting.</span></li>
+                    <li><span data-lang="ar">المساهمة في دعم الطلبة وتطوير مسارات الخدمات.</span><span data-lang="en">Supporting students and improving service pathways.</span></li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details>
+            <summary><span data-lang="ar">جامعة الإسكندرية</span><span data-lang="en">Alexandria University</span> <span class="badge"><span data-lang="ar">2012 — 2015</span><span data-lang="en">2012 — 2015</span></span></summary>
+            <div class="sub text-sm" data-search>
+              <ul class="list-disc pr-5 space-y-1">
+                <li><span data-lang="ar">منسق ضمان الجودة والاعتماد.</span><span data-lang="en">Quality assurance & accreditation coordinator.</span></li>
+                <li><span data-lang="ar">متابعة تطبيق معايير الجودة وإعداد ملفات الاعتماد.</span><span data-lang="en">Implementing QA standards and preparing accreditation files.</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Research -->
+      <section id="p-research" class="page" data-page-title-ar="الإنتاج العلمي" data-page-title-en="Research" data-breadcrumb-ar="الإنتاج العلمي" data-breadcrumb-en="Research">
+        <div class="grid2">
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="chart"></span> <span data-lang="ar">لوحة إحصائية للأبحاث</span><span data-lang="en">Research dashboard</span></div>
+            <div class="text-xs" style="color:var(--muted);" data-search>
+              <span data-lang="ar">* تم تجميع القائمة من مصادر عامة (ResearchGate) مع الحفاظ على البيانات السابقة، وقد يطلب Google Scholar تحققًا إضافيًا.</span>
+              <span data-lang="en">* List aggregated from public sources (ResearchGate). Google Scholar may require additional verification.</span>
+            </div>
+
+            <div class="grid2 mt-3">
+              <div class="card compact">
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">إجمالي منشورات (قائمة عامة)</span><span data-lang="en">Total publications (general)</span></div>
+                <div class="text-2xl font-extrabold mt-1">10</div>
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">بحسب ResearchGate</span><span data-lang="en">per ResearchGate</span></div>
+              </div>
+              <div class="card compact">
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">نوع المنشورات</span><span data-lang="en">Publication types</span></div>
+                <div class="text-2xl font-extrabold mt-1">9 + 1</div>
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">مقالات + 1 مسودة</span><span data-lang="en">Articles + 1 preprint</span></div>
+              </div>
+            </div>
+
+            <div class="mt-3 card compact">
+              <canvas id="pubsByYear" class="chart" width="680" height="240" aria-label="Publications by year"></canvas>
+              <div class="chart-legend">
+                <span><span class="dot"></span><span data-lang="ar">عدد المنشورات/سنة</span><span data-lang="en">Pubs/year</span></span>
+              </div>
+            </div>
+
+            <div class="mt-3 card compact">
+              <canvas id="pubsByType" class="chart" width="680" height="240" aria-label="Publications by type"></canvas>
+              <div class="chart-legend">
+                <span><span class="dot"></span><span data-lang="ar">مقالة</span><span data-lang="en">Article</span></span>
+                <span><span class="dot"></span><span data-lang="ar">مسودة</span><span data-lang="en">Preprint</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="book"></span> <span data-lang="ar">الأبحاث المنشورة (قوائم فرعية)</span><span data-lang="en">Publications (nested)</span></div>
+
+            <details open>
+              <summary><span data-lang="ar">أبحاث دولية محكمة (Q1 / IJERPH)</span><span data-lang="en">International (Q1 / IJERPH)</span> <span class="badge">2022</span></summary>
+              <div class="sub text-sm" data-search>
+                <ol class="list-decimal pr-5 space-y-2">
+                  <li>
+                    <b>Zayed, M. A., &amp; Elshaer, I. A. (2022).</b>
+                    Physical Activities and Learning Experience of Higher Education Students: Mediating Role of Quality of Life and Physical Self-Esteem.
+                    <em>International Journal of Environmental Research and Public Health (IJERPH)</em>.
+                    <div class="mt-1 flex flex-wrap gap-2">
+                      <a class="pill text-sm" href="https://doi.org/10.3390/ijerph192013417" target="_blank" rel="noopener"><span class="ico" data-ico="link"></span>DOI</a>
+                    </div>
+                  </li>
+                  <li>
+                    <b>Elshaer, I. A., &amp; Zayed, M. A. (2022).</b>
+                    Before and during the COVID-19 Pandemic, Physical Fitness Association with Mental Health among Higher Education Students: A Multi-Group Analysis Model.
+                    <em>IJERPH</em>.
+                    <div class="mt-1 flex flex-wrap gap-2">
+                      <a class="pill text-sm" href="https://doi.org/10.3390/ijerph192215393" target="_blank" rel="noopener"><span class="ico" data-ico="link"></span>DOI</a>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">قائمة منشورات حديثة (حسب ResearchGate)</span><span data-lang="en">Recent list (per ResearchGate)</span> <span class="badge">2022 — 2025</span></summary>
+              <div class="sub text-sm" data-search>
+                <ol class="list-decimal pr-5 space-y-2">
+                  <li><b>Environmental Design Innovation in Hospitality:</b> A Sustainable Framework for Evaluating Biophilic Interiors in Rooftop Restaurants — <span class="badge">Sep 2025</span></li>
+                  <li><b>Positive mental health and quality of life among students with disabilities and diabetes:</b> Unraveling the role of physical fitness — <span class="badge">Dec 2024</span></li>
+                  <li><b>Innovating Gastronomy through Information Technology:</b> A Bibliometric Analysis of 3D Food Printing for Present and Future Research — <span class="badge">Aug 2024</span></li>
+                  <li><b>Optimizing Quality of Life of Vulnerable Students:</b> The Impact of Physical Fitness, Self-Esteem, and Academic Performance — <span class="badge">May 2024</span></li>
+                  <li><b>Risk Perception of Mental Health Disorders Among Disabled Students and Their Quality of Life:</b> The Role of University Disability Service Support — <span class="badge">Feb 2024</span></li>
+                  <li><b>Mental Health and Quality of Life among University Students with Disabilities:</b> The Moderating Role of Religiosity and Social Connectedness — <span class="badge">Jan 2024</span></li>
+                  <li><b>Physical Activities and Quality of Life Among Vulnerable Students:</b> The Mediating Role of Academic Performance and Physical Self-Esteem — <span class="badge">Jan 2024</span> (Preprint)</li>
+                  <li><b>Evaluating the Role of University Disability Service Support, Family Support, and Friends’ Support:</b> Physical Self-esteem as a Mediator — <span class="badge">Jan 2023</span></li>
+                  <li><b>Before and during the COVID-19 Pandemic:</b> Physical Fitness Association with Mental Health — <span class="badge">Nov 2022</span></li>
+                  <li><b>Physical Activities and Learning Experience of Higher Education Students:</b> Mediating Role of Quality of Life and Physical Self-Esteem — <span class="badge">Oct 2022</span></li>
+                </ol>
+
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a class="pill text-sm" href="https://www.researchgate.net/profile/Mohamed-Zayed-41" target="_blank" rel="noopener">
+                    <span class="ico" data-ico="ext"></span><span data-lang="ar">فتح صفحة ResearchGate</span><span data-lang="en">Open ResearchGate</span>
+                  </a>
+                  <a class="pill text-sm" href="https://scholar.google.com/citations?hl=ar&user=tPIm3YwAAAAJ" target="_blank" rel="noopener">
+                    <span class="ico" data-ico="scholar"></span><span data-lang="ar">Google Scholar</span><span data-lang="en">Google Scholar</span>
+                  </a>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">المؤلفات العلمية (حسب البيانات السابقة)</span><span data-lang="en">Books (previous data)</span> <span class="badge"><span data-lang="ar">كتب</span><span data-lang="en">Books</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">الأسس النظرية والعملية في الجمباز (2017) — الدار العالمية.</span><span data-lang="en">Theoretical & Practical Foundations in Gymnastics (2017).</span></li>
+                  <li><span data-lang="ar">الأسس النظرية والعملية في التمرينات (2023).</span><span data-lang="en">Theoretical & Practical Foundations in Exercises (2023).</span></li>
+                  <li><span data-lang="ar">تأثير التدريب العقلي في المناعة النفسية (مجلة نظريات وتطبيقات، 2022).</span><span data-lang="en">Effect of Mental Training on Psychological Immunity (2022).</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quality -->
+      <section id="p-quality" class="page" data-page-title-ar="الجودة وذوي الإعاقة" data-page-title-en="Quality & Disability" data-breadcrumb-ar="الجودة وذوي الإعاقة" data-breadcrumb-en="Quality & Disability">
+        <div class="grid2">
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="award"></span> <span data-lang="ar">مؤشرات الجودة</span><span data-lang="en">Quality KPIs</span></div>
+            <div class="grid2">
+              <div class="card compact" data-search>
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">إحصاءات الجودة</span><span data-lang="en">Quality</span></div>
+                <div class="text-3xl font-extrabold" style="color:var(--accent); margin-top:.2rem;">95.56%</div>
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">نسبة إنجاز المعاملات (نظام شارك)</span><span data-lang="en">Completion rate (Sharek)</span></div>
+              </div>
+              <div class="card compact" data-search>
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">ذوي الإعاقة</span><span data-lang="en">Disability</span></div>
+                <div class="text-3xl font-extrabold" style="color:var(--ok); margin-top:.2rem;">98.10%</div>
+                <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">نسبة إنجاز المعاملات المنجزة</span><span data-lang="en">Completion rate</span></div>
+              </div>
+            </div>
+
+            <details class="mt-3" open>
+              <summary><span data-lang="ar">المبادرات النوعية</span><span data-lang="en">Initiatives</span> <span class="badge"><span data-lang="ar">مبادرات</span><span data-lang="en">Programs</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">برنامج "آفاق التواصل" (1-2-3) لتمكين الطلاب.</span><span data-lang="en">“Afaq Al-Tawasul” program (1-2-3) to empower students.</span></li>
+                  <li><span data-lang="ar">تطوير قاعدة بيانات لأكثر من 200 طالب وطالبة.</span><span data-lang="en">Database development for 200+ students.</span></li>
+                  <li><span data-lang="ar">إنشاء مجلة سنوية للابتكارات الطلابية لذوي الإعاقة.</span><span data-lang="en">Annual magazine for student innovations in disability services.</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">ممارسات الجودة</span><span data-lang="en">Quality practices</span> <span class="badge"><span data-lang="ar">إجراءات</span><span data-lang="en">Ops</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">بناء سجلات مخاطر وخطط معالجة مرتبطة بالمؤشرات.</span><span data-lang="en">Risk registers and mitigation plans linked to KPIs.</span></li>
+                  <li><span data-lang="ar">تحليل البيانات وتحويلها إلى تقارير ولوحات متابعة.</span><span data-lang="en">Data analysis into reports and dashboards.</span></li>
+                  <li><span data-lang="ar">دعم الاعتماد والتحسين المستمر وتوثيق الأدلة.</span><span data-lang="en">Accreditation support and evidence documentation.</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="access"></span> <span data-lang="ar">خدمات ذوي الإعاقة (قوائم فرعية)</span><span data-lang="en">Disability services (nested)</span></div>
+
+            <details open>
+              <summary><span data-lang="ar">المحور التشغيلي</span><span data-lang="en">Operational track</span> <span class="badge"><span data-lang="ar">خدمات</span><span data-lang="en">Services</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <details open>
+                  <summary><span data-lang="ar">إدارة الحالات والدعم</span><span data-lang="en">Case management</span> <span class="badge"><span data-lang="ar">طلاب</span><span data-lang="en">Students</span></span></summary>
+                  <div class="sub">
+                    <span data-lang="ar">متابعة الطلبة، توثيق الملاحظات، تنسيق الخدمات، وقياس رضا المستفيدين.</span>
+                    <span data-lang="en">Follow-up, documentation, service coordination, and satisfaction measurement.</span>
+                  </div>
+                </details>
+
+                <details>
+                  <summary><span data-lang="ar">قواعد البيانات والتقارير</span><span data-lang="en">Databases & reports</span> <span class="badge"><span data-lang="ar">بيانات</span><span data-lang="en">Data</span></span></summary>
+                  <div class="sub">
+                    <span data-lang="ar">إنشاء قاعدة بيانات محدثة وربطها بخطط دعم فردية وتقارير دورية.</span>
+                    <span data-lang="en">Maintaining databases linked to individual support plans and periodic reports.</span>
+                  </div>
+                </details>
+
+                <details>
+                  <summary><span data-lang="ar">الشراكات والتمكين</span><span data-lang="en">Partnerships</span> <span class="badge"><span data-lang="ar">مبادرات</span><span data-lang="en">Programs</span></span></summary>
+                  <div class="sub">
+                    <span data-lang="ar">مبادرات توعوية وبرامج تمكين ودعم بيئة جامعية صديقة لذوي الإعاقة.</span>
+                    <span data-lang="en">Awareness initiatives and empowerment programs for an inclusive campus.</span>
+                  </div>
+                </details>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">أثر وجهود تقديرية</span><span data-lang="en">Recognition</span> <span class="badge"><span data-lang="ar">تكريم</span><span data-lang="en">Awards</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">حاصل على خطابات شكر نظير جهود وحدة الجودة.</span><span data-lang="en">Received appreciation letters for quality efforts.</span></li>
+                  <li><span data-lang="ar">تحقيق نسب إنجاز مرتفعة وتطوير مسارات دعم للطلاب.</span><span data-lang="en">High completion rates and improved student support pathways.</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="p-skills" class="page" data-page-title-ar="المهارات والدورات" data-page-title-en="Skills & Courses" data-breadcrumb-ar="المهارات والدورات" data-breadcrumb-en="Skills & Courses">
+        <div class="grid2">
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="tools"></span> <span data-lang="ar">المهارات</span><span data-lang="en">Skills</span></div>
+            <details open>
+              <summary><span data-lang="ar">مهارات أكاديمية وبحثية</span><span data-lang="en">Academic & research</span> <span class="badge"><span data-lang="ar">بحث</span><span data-lang="en">Research</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">تصميم الدراسات، تحليل البيانات، وكتابة الأوراق العلمية.</span><span data-lang="en">Study design, data analysis, and academic writing.</span></li>
+                  <li><span data-lang="ar">تطوير أدوات قياس وتقييم مصداقيتها.</span><span data-lang="en">Developing measurement tools and validating reliability.</span></li>
+                  <li><span data-lang="ar">مراجعة الأدبيات وبناء إطار نظري.</span><span data-lang="en">Literature review and theoretical framework building.</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span data-lang="ar">مهارات الجودة والإدارة</span><span data-lang="en">Quality & management</span> <span class="badge">KPI</span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">بناء مؤشرات الأداء ولوحات متابعة.</span><span data-lang="en">KPI building and dashboards.</span></li>
+                  <li><span data-lang="ar">إدارة المخاطر وتطوير الإجراءات والتحسين المستمر.</span><span data-lang="en">Risk management and continuous improvement.</span></li>
+                  <li><span data-lang="ar">إعداد التقارير الرسمية وملفات الاعتماد.</span><span data-lang="en">Official reports and accreditation files.</span></li>
+                </ul>
+              </div>
+            </details>
+            <details>
+              <summary><span data-lang="ar">مهارات تقنية</span><span data-lang="en">Technical</span> <span class="badge">Tech</span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li>Excel / Sheets (DB, forms, reports).</li>
+                  <li>HTML-based LMS content and web UI.</li>
+                  <li>Presentations, infographics, KPI dashboards.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="board"></span> <span data-lang="ar">الدورات والورش</span><span data-lang="en">Courses & workshops</span></div>
+
+            <details open>
+              <summary><span data-lang="ar">إجمالي الدورات (حسب البيانات السابقة)</span><span data-lang="en">Total courses (previous data)</span> <span class="badge">193</span></summary>
+              <div class="sub text-sm" data-search>
+                <span data-lang="ar">تم توثيق <b>193 دورة تدريبية</b> حتى عام 2022. يمكن إضافة تفاصيل الدورات فرديًا داخل المعرض أو قسم مخصص عند تزويدنا بالقائمة التفصيلية.</span>
+                <span data-lang="en"><b>193</b> training courses documented through 2022. You can add detailed items later (e.g., certificates in the gallery).</span>
+              </div>
+            </details>
+
+            <details>
+              <summary><span data-lang="ar">قائمة فرعية مقترحة لتنظيم الدورات</span><span data-lang="en">Suggested grouping</span> <span class="badge"><span data-lang="ar">تنظيم</span><span data-lang="en">Organize</span></span></summary>
+              <div class="sub text-sm" data-search>
+                <ul class="list-disc pr-5 space-y-1">
+                  <li><span data-lang="ar">الجودة والاعتماد (KPI – مخاطر – أدلة).</span><span data-lang="en">Quality & accreditation.</span></li>
+                  <li><span data-lang="ar">الإرشاد الأكاديمي والتعامل مع الحالات.</span><span data-lang="en">Academic advising and case handling.</span></li>
+                  <li><span data-lang="ar">التربية البدنية والجمباز والتحليل المهاري.</span><span data-lang="en">PE, gymnastics, skill analysis.</span></li>
+                  <li><span data-lang="ar">التعلم الإلكتروني وLMS.</span><span data-lang="en">E-learning and LMS.</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="p-gallery" class="page" data-page-title-ar="معرض الصور/الشهادات" data-page-title-en="Gallery" data-breadcrumb-ar="معرض الصور/الشهادات" data-breadcrumb-en="Gallery">
+        <div class="card">
+          <div class="font-bold"><span class="ico" data-ico="images"></span> <span data-lang="ar">معرض الصور/الشهادات</span><span data-lang="en">Gallery</span></div>
+          <div class="text-sm mt-2 leading-7" style="color:var(--muted);" data-search>
+            <span data-lang="ar">يدعم رفع صور الشهادات من جهازك لعرضها داخل الصفحة (محليًا داخل المتصفح).</span>
+            <span data-lang="en">Upload certificate images locally (previewed in your browser).</span>
+          </div>
+
+          <div class="mt-3 flex flex-wrap gap-2">
+            <label class="pill text-sm" style="cursor:pointer;">
+              <span class="ico" data-ico="upload"></span>
+              <span data-lang="ar">رفع صور</span><span data-lang="en">Upload</span>
+              <input id="galleryInput" type="file" accept="image/*" multiple class="hidden">
+            </label>
+            <button class="pill text-sm" onclick="clearGallery()"><span class="ico" data-ico="trash"></span><span data-lang="ar">مسح المعرض</span><span data-lang="en">Clear</span></button>
+          </div>
+
+          <div id="galleryGrid" class="mt-4 grid3">
+            <div class="card compact flex flex-col items-center justify-center text-center gap-2" data-search>
+              <div style="font-size:1.9rem;">🏅</div>
+              <div class="font-bold"><span data-lang="ar">شهادة/دورة</span><span data-lang="en">Certificate</span></div>
+              <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">أضف صورك من زر الرفع</span><span data-lang="en">Add images using Upload</span></div>
+            </div>
+            <div class="card compact flex flex-col items-center justify-center text-center gap-2" data-search>
+              <div style="font-size:1.9rem;">🎖️</div>
+              <div class="font-bold"><span data-lang="ar">خطاب شكر/تكريم</span><span data-lang="en">Recognition</span></div>
+              <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">يمكن إضافة وصف أسفل الصورة</span><span data-lang="en">Optional caption</span></div>
+            </div>
+            <div class="card compact flex flex-col items-center justify-center text-center gap-2" data-search>
+              <div style="font-size:1.9rem;">📷</div>
+              <div class="font-bold"><span data-lang="ar">صور فعاليات</span><span data-lang="en">Events</span></div>
+              <div class="text-xs" style="color:var(--muted);"><span data-lang="ar">معارض – ملتقيات – أيام عالمية</span><span data-lang="en">Forums – exhibitions – days</span></div>
+            </div>
+          </div>
+
+          <div class="mt-4 card" data-search>
+            <div class="font-bold mb-1"><span class="ico" data-ico="bulb"></span> <span data-lang="ar">نصيحة تنظيمية</span><span data-lang="en">Tip</span></div>
+            <div class="text-sm leading-7" style="color:var(--muted);">
+              <span data-lang="ar">إذا رغبت، يمكن عمل <b>ألبومات</b> داخل المعرض (جودة / إعاقة / دورات / تكريم).</span>
+              <span data-lang="en">If you want, we can group the gallery into albums (Quality / Disability / Courses / Awards).</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="p-contact" class="page" data-page-title-ar="التواصل" data-page-title-en="Contact" data-breadcrumb-ar="التواصل" data-breadcrumb-en="Contact">
+        <div class="grid2">
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="at"></span> <span data-lang="ar">معلومات الاتصال</span><span data-lang="en">Contact info</span></div>
+            <div class="space-y-3 text-sm" data-search>
+              <a href="mailto:MAZAYED@KFU.EDU.SA" class="pill w-fit"><span class="ico" data-ico="mail"></span>MAZAYED@KFU.EDU.SA</a>
+              <a href="mailto:DR_MOHAMMEDZAYED@YAHOO.COM" class="pill w-fit"><span class="ico" data-ico="mail"></span>DR_MOHAMMEDZAYED@YAHOO.COM</a>
+              <a href="tel:0580673992" class="pill w-fit"><span class="ico" data-ico="phone"></span>0580673992</a>
+              <div class="pill w-fit"><span class="ico" data-ico="pin"></span><span data-lang="ar">جامعة الملك فيصل، الهفوف، السعودية</span><span data-lang="en">KFU, Al Hofuf, Saudi Arabia</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="font-bold mb-2"><span class="ico" data-ico="share"></span> <span data-lang="ar">روابط علمية</span><span data-lang="en">Academic links</span></div>
+            <div class="space-y-3 text-sm" data-search>
+              <a class="pill w-fit" href="https://www.researchgate.net/profile/Mohamed-Zayed-41" target="_blank" rel="noopener"><span class="ico" data-ico="rg"></span>ResearchGate</a>
+              <a class="pill w-fit" href="https://scholar.google.com/citations?hl=ar&user=tPIm3YwAAAAJ" target="_blank" rel="noopener"><span class="ico" data-ico="scholar"></span>Google Scholar</a>
+              <a class="pill w-fit" href="https://doi.org/10.3390/ijerph192013417" target="_blank" rel="noopener"><span class="ico" data-ico="link"></span>DOI: 10.3390/ijerph192013417</a>
+              <a class="pill w-fit" href="https://doi.org/10.3390/ijerph192215393" target="_blank" rel="noopener"><span class="ico" data-ico="link"></span>DOI: 10.3390/ijerph192215393</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Bottom tickers -->
+  <div class="ticker-bar">
+    <div class="ticker ticker-top">
+      <div class="ticker-content animate-right" data-search>
+        🧠 <span data-lang="ar">تحليل الخبرات: خبير في علم النفس الرياضي والتصور العقلي في الأداء الحركي</span><span data-lang="en">Expertise: sport psychology & mental imagery for motor performance</span>
+        <span class="mx-10">|</span>
+        📊 <span data-lang="ar">إحصائيات الجودة: مطور لأكثر من 5 سجلات مخاطر وخطط تنفيذية استراتيجية</span><span data-lang="en">Quality: developed 5+ risk registers and strategic execution plans</span>
+        <span class="mx-10">|</span>
+        ♿ <span data-lang="ar">التمكين: رائد في تحويل الحرم الجامعي لبيئة صديقة لذوي الإعاقة</span><span data-lang="en">Inclusion: building an accessible, disability-friendly campus</span>
+        <span class="mx-10">|</span>
+        🏅 <span data-lang="ar">إنجازات: حاصل على خطابات شكر نظير جهود وحدة الجودة</span><span data-lang="en">Achievements: appreciation letters for quality initiatives</span>
+      </div>
+    </div>
+    <div class="ticker ticker-bottom">
+      <div class="ticker-content animate-left" data-search>
+        ✅ <span data-lang="ar">نسبة إنجاز معاملات وحدة الجودة: 95.56% (383 معاملة)</span><span data-lang="en">Quality completion: 95.56% (383)</span>
+        <span class="mx-10">|</span>
+        🪪 <span data-lang="ar">نسبة إنجاز معاملات ذوي الإعاقة: 98.10% (211 معاملة)</span><span data-lang="en">Disability services: 98.10% (211)</span>
+        <span class="mx-10">|</span>
+        🎓 <span data-lang="ar">إجمالي الدورات التدريبية الموثقة: 193 دورة حتى 2022</span><span data-lang="en">Documented courses: 193 through 2022</span>
+        <span class="mx-10">|</span>
+        📚 <span data-lang="ar">تصنيف منشورات بارزة: Q1 (IJERPH)</span><span data-lang="en">Highlighted journals: Q1 (IJERPH)</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================
+       Icons (self-contained)
+       ========================= */
+    const ICONS = {
+      user: "👤",
+      search: "🔎",
+      x: "✖",
+      clock: "⏱️",
+      lang: "🌐",
+      moon: "🌓",
+      font: "🔤",
+      download: "⬇️",
+      print: "🖨️",
+      mail: "✉️",
+      gauge: "📌",
+      id: "🪪",
+      cap: "🎓",
+      case: "💼",
+      lab: "🧪",
+      award: "🏆",
+      tools: "🛠️",
+      images: "🖼️",
+      at: "@",
+      info: "ℹ️",
+      plus: "➕",
+      minus: "➖",
+      trend: "📈",
+      map: "🗺️",
+      star: "⭐",
+      layers: "🧩",
+      list: "📋",
+      chart: "📊",
+      book: "📚",
+      link: "🔗",
+      ext: "↗️",
+      scholar: "🎓",
+      access: "♿",
+      board: "🧑‍🏫",
+      upload: "⬆️",
+      trash: "🗑️",
+      bulb: "💡",
+      phone: "📞",
+      pin: "📍",
+      share: "🔗",
+      rg: "RG"
+    };
+
+    function initIcons(){
+      document.querySelectorAll('[data-ico]').forEach(el=>{
+        const key = el.getAttribute('data-ico');
+        el.textContent = ICONS[key] || "•";
+        el.setAttribute('aria-hidden', 'true');
+        el.style.minWidth = "1.2em";
+        el.style.display = "inline-grid";
+        el.style.placeItems = "center";
+      });
+    }
+
+    /* =========================
+       Navigation: pages
+       ========================= */
+    const pages = Array.from(document.querySelectorAll('.page'));
+    const navItems = Array.from(document.querySelectorAll('.nav-item'));
+
+    function openPage(id, btn){
+      pages.forEach(p => p.classList.remove('active'));
+      const el = document.getElementById(id);
+      if(el){ el.classList.add('active'); el.scrollTop = 0; }
+
+      navItems.forEach(b => b.classList.remove('active'));
+      if(btn){ btn.classList.add('active'); }
+
+      updateHeader(el);
+
+      history.replaceState(null, "", "#" + id);
+    }
+
+    function updateHeader(pageEl){
+      const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+      const title = pageEl?.dataset[(lang === 'en') ? 'pageTitleEn' : 'pageTitleAr'] || (lang === 'en' ? 'CV' : 'السيرة');
+      const bc = pageEl?.dataset[(lang === 'en') ? 'breadcrumbEn' : 'breadcrumbAr'] || (lang === 'en' ? 'Page' : 'الصفحة');
+      document.getElementById('pageTitle').innerText = title;
+      document.getElementById('crumbs').innerText = (lang === 'en' ? 'Page: ' : 'الصفحة: ') + bc;
+      document.querySelector('title').textContent = (lang === 'en')
+        ? 'Personal Website | Dr. Mohamed A. Zayed'
+        : 'السيرة الذاتية الإلكترونية | د. محمد عبد الحميد زايد';
+    }
+
+    /* =========================
+       Handle hash on load
+       ========================= */
+    window.addEventListener('load', () => {
+      initIcons();
+      restorePrefs();
+      applyLangUI();
+
+      const hash = (location.hash || "").replace("#","");
+      if(hash && document.getElementById(hash)){
+        const btn = document.querySelector(`.nav-item[data-page="${hash}"]`);
+        openPage(hash, btn);
+      }else{
+        updateHeader(document.getElementById('p-overview'));
+      }
+
+      initCharts();
+      syncSearchPlaceholder();
+    });
+
+    /* =========================
+       Timer: usage time
+       ========================= */
+    let start = Date.now();
+    setInterval(() => {
+      const diff = Date.now() - start;
+      const h = Math.floor(diff / 3600000).toString().padStart(2,'0');
+      const m = Math.floor((diff % 3600000) / 60000).toString().padStart(2,'0');
+      const s = Math.floor((diff % 60000) / 1000).toString().padStart(2,'0');
+      document.querySelector('#timer span:last-child').innerText = `${h}:${m}:${s}`;
+    }, 1000);
+
+    /* =========================
+       Export to PDF (print)
+       ========================= */
+    function exportPDF(){ window.print(); }
+
+    /* =========================
+       Accordions open/close
+       ========================= */
+    function toggleAllAccordions(open){
+      const current = document.querySelector('.page.active');
+      if(!current) return;
+      current.querySelectorAll('details').forEach(d => d.open = !!open);
+    }
+
+    /* =========================
+       Gallery upload (local previews)
+       ========================= */
+    const galleryInput = document.getElementById('galleryInput');
+    const galleryGrid  = document.getElementById('galleryGrid');
+
+    if(galleryInput){
+      galleryInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        files.forEach(file => {
+          const url = URL.createObjectURL(file);
+          const wrap = document.createElement('div');
+          wrap.className = "card compact";
+          wrap.style.overflow = "hidden";
+          wrap.innerHTML = `
+            <div style="width:100%; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);">
+              <img src="${url}" alt="certificate" style="width:100%; height:100%; object-fit:cover;"/>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <div class="text-xs truncate" style="color:var(--muted);" title="${file.name}">${file.name}</div>
+              <button class="pill text-xs" title="Remove" onclick="this.closest('.card').remove()">${ICONS.trash}</button>
+            </div>
+          `;
+          galleryGrid.appendChild(wrap);
+        });
+        e.target.value = "";
+      });
+    }
+
+    function clearGallery(){
+      const cards = Array.from(galleryGrid.querySelectorAll('.card'));
+      cards.slice(3).forEach(c => c.remove());
+    }
+
+    /* =========================
+       Search (titles + content)
+       ========================= */
+    function normalizeArabic(s){
+      return (s || "")
+        .toLowerCase()
+        .replace(/[\u064B-\u065F]/g, "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/ة/g, "ه");
+    }
+    function escapeRegExp(string) { return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    function runSearch(){
+      const qRaw = document.getElementById('searchInput').value.trim();
+      const q = normalizeArabic(qRaw);
+      if(!q){ hideResults(); return; }
+
+      const nodes = Array.from(document.querySelectorAll('[data-search]'));
+      const hits = [];
+
+      nodes.forEach(n => {
+        const txt = normalizeArabic(n.innerText);
+        if(txt.includes(q)){
+          const page = n.closest('.page');
+          const pageId = page?.id || '';
+          const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+          const pageTitle = page?.dataset[(lang === 'en') ? 'pageTitleEn' : 'pageTitleAr'] || 'Result';
+
+          const raw = n.innerText.replace(/\s+/g, ' ').trim();
+          const idx = normalizeArabic(raw).indexOf(q);
+          const start = Math.max(0, idx - 50);
+          const end = Math.min(raw.length, idx + 90);
+          let snippet = raw.slice(start, end);
+
+          const re = new RegExp(escapeRegExp(qRaw), 'gi');
+          snippet = snippet.replace(re, (m)=>`<mark>${m}</mark>`);
+          hits.push({pageId, pageTitle, snippet});
+        }
+      });
+
+      renderResults(qRaw, hits.slice(0, 18));
+    }
+
+    function renderResults(query, hits){
+      const box = document.getElementById('searchResults');
+      const list = document.getElementById('resultsList');
+      list.innerHTML = "";
+
+      const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+
+      if(hits.length === 0){
+        list.innerHTML = `<div class="text-sm" style="color:var(--muted);">${lang==='en'?'No results for':'لا توجد نتائج لـ'}: <b>${query}</b></div>`;
+        box.classList.add('show');
+        return;
+      }
+
+      hits.forEach((h, i) => {
+        const row = document.createElement('div');
+        row.className = "card compact";
+        row.style.cursor = "pointer";
+        row.style.transition = "0.15s";
+        row.addEventListener('mouseenter', ()=> row.style.background = 'rgba(255,255,255,.10)');
+        row.addEventListener('mouseleave', ()=> row.style.background = '');
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold text-sm">${h.pageTitle}</div>
+            <span class="badge">#${i+1}</span>
+          </div>
+          <div class="text-xs mt-1" style="color:var(--muted);">${lang==='en'?'Click to jump':'اضغط للانتقال'}</div>
+          <div class="text-sm mt-2 leading-7">${h.snippet}</div>
+        `;
+        row.addEventListener('click', () => {
+          const btn = document.querySelector(`.nav-item[data-page="${h.pageId}"]`);
+          openPage(h.pageId, btn);
+          hideResults();
+        });
+        list.appendChild(row);
+      });
+
+      box.classList.add('show');
+    }
+
+    function hideResults(){
+      document.getElementById('searchResults').classList.remove('show');
+    }
+
+    document.getElementById('searchInput').addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){ runSearch(); }
+      if(e.key === 'Escape'){ hideResults(); }
+    });
+
+    /* =========================
+       Preferences: language/theme/font
+       ========================= */
+    function toggleLang(){
+      const html = document.documentElement;
+      const cur = html.getAttribute('data-lang') || 'ar';
+      const next = (cur === 'ar') ? 'en' : 'ar';
+      html.setAttribute('data-lang', next);
+
+      // direction
+      html.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+      html.setAttribute('lang', next === 'ar' ? 'ar' : 'en');
+
+      // Update page header
+      const currentPage = document.querySelector('.page.active');
+      updateHeader(currentPage);
+
+      syncSearchPlaceholder();
+      localStorage.setItem('cv_lang', next);
+    }
+
+    function toggleTheme(){
+      const html = document.documentElement;
+      const cur = html.getAttribute('data-theme') || 'dark';
+      const next = (cur === 'dark') ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('cv_theme', next);
+    }
+
+    function cycleFont(){
+      const html = document.documentElement;
+      const cur = html.getAttribute('data-font') || 'md';
+      const next = (cur === 'sm') ? 'md' : (cur === 'md' ? 'lg' : 'sm');
+      html.setAttribute('data-font', next);
+      localStorage.setItem('cv_font', next);
+    }
+
+    function restorePrefs(){
+      const lang = localStorage.getItem('cv_lang');
+      const theme = localStorage.getItem('cv_theme');
+      const font = localStorage.getItem('cv_font');
+
+      if(lang){ document.documentElement.setAttribute('data-lang', lang); }
+      if(theme){ document.documentElement.setAttribute('data-theme', theme); }
+      if(font){ document.documentElement.setAttribute('data-font', font); }
+
+      const curLang = document.documentElement.getAttribute('data-lang') || 'ar';
+      document.documentElement.setAttribute('dir', curLang === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', curLang === 'ar' ? 'ar' : 'en');
+    }
+
+    function syncSearchPlaceholder(){
+      const inp = document.getElementById('searchInput');
+      const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+      inp.placeholder = lang === 'en' ? (inp.dataset.phEn || 'Search...') : (inp.dataset.phAr || 'ابحث...');
+    }
+
+    /* =========================
+       Canvas charts (no Chart.js)
+       ========================= */
+    let chartsInited = false;
+
+    function initCharts(){
+      if(chartsInited) return;
+      chartsInited = true;
+
+      // Data (as in your original)
+      const years = ["2022","2023","2024","2025"];
+      const counts = [2,1,6,1];
+      drawBarChart(document.getElementById('pubsByYear'), years, counts);
+
+      // Type
+      drawDonutChart(document.getElementById('pubsByType'),
+        [
+          {label:'Article', value:9},
+          {label:'Preprint', value:1}
+        ]
+      );
+    }
+
+    function withHiDPI(canvas, drawFn){
+      if(!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const cssW = rect.width || canvas.width;
+      const cssH = rect.height || canvas.height;
+      canvas.width = Math.floor(cssW * dpr);
+      canvas.height = Math.floor(cssH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      drawFn(ctx, cssW, cssH);
+    }
+
+    function drawBarChart(canvas, labels, values){
+      if(!canvas) return;
+      withHiDPI(canvas, (ctx, w, h)=>{
+        ctx.clearRect(0,0,w,h);
+
+        const pad = 18;
+        const left = pad + 12;
+        const right = pad;
+        const top = pad;
+        const bottom = pad + 22;
+
+        // background grid
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--stroke').trim() || 'rgba(255,255,255,.12)';
+        ctx.lineWidth = 1;
+
+        const maxV = Math.max(...values, 1);
+        const steps = 4;
+        for(let i=0;i<=steps;i++){
+          const y = top + (h - top - bottom) * (i/steps);
+          ctx.beginPath();
+          ctx.moveTo(left, y);
+          ctx.lineTo(w-right, y);
+          ctx.stroke();
+        }
+
+        // bars
+        const barAreaW = (w - left - right);
+        const barW = barAreaW / labels.length * 0.6;
+        const gap = barAreaW / labels.length * 0.4;
+
+        const baseY = h - bottom;
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#38bdf8';
+
+        values.forEach((v, i)=>{
+          const x = left + i*(barW+gap) + gap/2;
+          const barH = (h - top - bottom) * (v / maxV);
+          const y = baseY - barH;
+          roundRect(ctx, x, y, barW, barH, 10);
+          ctx.fill();
+        });
+
+        // labels
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#111';
+        ctx.globalAlpha = 0.9;
+        ctx.font = "12px ui-sans-serif, system-ui";
+        labels.forEach((lab, i)=>{
+          const x = left + i*(barW+gap) + gap/2 + barW/2;
+          ctx.textAlign = "center";
+          ctx.fillText(lab, x, h - pad);
+        });
+
+        // value labels
+        ctx.globalAlpha = 0.95;
+        ctx.font = "12px ui-monospace, Menlo, monospace";
+        values.forEach((v, i)=>{
+          const x = left + i*(barW+gap) + gap/2 + barW/2;
+          const barH = (h - top - bottom) * (v / maxV);
+          const y = baseY - barH - 8;
+          ctx.textAlign = "center";
+          ctx.fillText(String(v), x, Math.max(top+12, y));
+        });
+      });
+    }
+
+    function drawDonutChart(canvas, items){
+      if(!canvas) return;
+      withHiDPI(canvas, (ctx, w, h)=>{
+        ctx.clearRect(0,0,w,h);
+        const total = items.reduce((a,b)=>a+b.value,0) || 1;
+
+        const cx = w/2, cy = h/2;
+        const r = Math.min(w,h) * 0.34;
+        const r2 = r * 0.58;
+
+        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#38bdf8';
+        const warn = getComputedStyle(document.documentElement).getPropertyValue('--warn').trim() || '#fbbf24';
+        const colors = [accent, warn];
+
+        let ang = -Math.PI/2;
+        items.forEach((it, idx)=>{
+          const slice = (it.value/total) * Math.PI*2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.fillStyle = colors[idx % colors.length];
+          ctx.arc(cx, cy, r, ang, ang + slice);
+          ctx.closePath();
+          ctx.fill();
+          ang += slice;
+        });
+
+        // cut-out
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r2, 0, Math.PI*2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+
+        // center text
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#111';
+        ctx.font = "700 14px ui-sans-serif, system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText("10", cx, cy - 2);
+        ctx.font = "12px ui-sans-serif, system-ui";
+        const lang = document.documentElement.getAttribute('data-lang') || 'ar';
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || 'rgba(0,0,0,.6)';
+        ctx.fillText(lang==='en' ? "Publications" : "منشورات", cx, cy + 16);
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r){
+      const rr = Math.min(r, w/2, h/2);
+      ctx.beginPath();
+      ctx.moveTo(x+rr, y);
+      ctx.arcTo(x+w, y, x+w, y+h, rr);
+      ctx.arcTo(x+w, y+h, x, y+h, rr);
+      ctx.arcTo(x, y+h, x, y, rr);
+      ctx.arcTo(x, y, x+w, y, rr);
+      ctx.closePath();
+    }
+
+    // Re-render charts on resize (responsive)
+    let resizeTO = null;
+    window.addEventListener('resize', ()=>{
+      clearTimeout(resizeTO);
+      resizeTO = setTimeout(()=>{
+        chartsInited = false;
+        initCharts();
+      }, 150);
+    });
+  </script>
+</body>
+</html>
